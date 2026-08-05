@@ -1,0 +1,17 @@
+name: kartha_cli
+description: kartha route "ramène-moi à la maison" — the planner, without a UI.
+publish_to: none
+version: 0.1.0
+environment:
+  sdk: ^3.8.0
+dependencies:
+  kartha_core:
+    path: ../core
+  kartha_llm_ollama:
+    path: ../llm_ollama
+  kartha_places_nominatim:
+    path: ../places_nominatim
+  kartha_routing_tomtom:
+    path: ../routing_tomtom
+  kartha_routing_valhalla:
+    path: ../routing_valhalla

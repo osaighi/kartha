@@ -1,0 +1,19 @@
+name: kartha_routing_tomtom
+description: RoutingPort adapter for the TomTom Routing API — the traffic-aware provider used for deadlines.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  kartha_core:
+    path: ../core
+
+  kartha_routing_valhalla:
+    path: ../routing_valhalla
+
+dev_dependencies:
+  test: ^1.25.0
+  kartha_routing_contract:
+    path: ../routing_contract

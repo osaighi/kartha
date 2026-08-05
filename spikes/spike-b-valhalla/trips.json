@@ -1,0 +1,72 @@
+[
+  {
+    "id": "marseille-aix",
+    "name": "Marseille Vieux-Port → Aix-en-Provence (Rotonde)",
+    "why": "A51 toll motorway versus free D9/N296 — the cleanest toll-avoidance test in the region",
+    "from": [43.2951, 5.3745],
+    "to": [43.5263, 5.4454]
+  },
+  {
+    "id": "nice-monaco",
+    "name": "Nice (Promenade des Anglais) → Monaco (Casino)",
+    "why": "A8 versus the Basse/Moyenne/Grande Corniche — the canonical fast-versus-scenic pair",
+    "from": [43.6950, 7.2650],
+    "to": [43.7396, 7.4276]
+  },
+  {
+    "id": "marseille-nice",
+    "name": "Marseille → Nice",
+    "why": "200 km long-haul; tests whether toll and highway avoidance still diverge at distance",
+    "from": [43.2951, 5.3745],
+    "to": [43.7000, 7.2700]
+  },
+  {
+    "id": "aix-verdon",
+    "name": "Aix-en-Provence → Moustiers-Sainte-Marie (Verdon)",
+    "why": "Mountain approach with multiple genuinely different valley routes; scenic intent",
+    "from": [43.5263, 5.4454],
+    "to": [43.8470, 6.2214]
+  },
+  {
+    "id": "avignon-arles",
+    "name": "Avignon (Palais des Papes) → Arles (Amphithéâtre)",
+    "why": "Flat rural; A7/A54 versus D570N. Tests whether short motorway savings survive toll avoidance",
+    "from": [43.9502, 4.8055],
+    "to": [43.6779, 4.6314]
+  },
+  {
+    "id": "digne-barcelonnette",
+    "name": "Digne-les-Bains → Barcelonnette",
+    "why": "Alpine, seasonally closed passes (Col d'Allos). Probes time-dependent and seasonal handling",
+    "from": [44.0925, 6.2359],
+    "to": [44.3874, 6.6520]
+  },
+  {
+    "id": "toulon-hyeres",
+    "name": "Toulon → Hyères (Plage de l'Almanarre)",
+    "why": "Coastal peri-urban with a constrained isthmus; tests short-trip option sensitivity",
+    "from": [43.1242, 5.9280],
+    "to": [43.0938, 6.1372]
+  },
+  {
+    "id": "marseille-cassis",
+    "name": "Marseille Vieux-Port → Cassis",
+    "why": "A50 tunnel versus the Route des Crêtes. A scenic detour a driver would actually choose",
+    "from": [43.2951, 5.3745],
+    "to": [43.2148, 5.5387]
+  },
+  {
+    "id": "nice-isola",
+    "name": "Nice → Isola 2000",
+    "why": "1 800 m of climb. The trip where missing elevation data should hurt most (EV, scenic)",
+    "from": [43.6950, 7.2650],
+    "to": [44.1875, 7.1533]
+  },
+  {
+    "id": "marseille-urban",
+    "name": "Marseille Saint-Charles → Rond-point du Prado",
+    "why": "5 km inner-city: one-ways, ZFE territory, and where option sensitivity should collapse",
+    "from": [43.3028, 5.3806],
+    "to": [43.2716, 5.3903]
+  }
+]

@@ -1,0 +1,11 @@
+name: kartha_nav_bench
+description: Spike A — measures the cost of crossing the Ferrostar FFI boundary per GPS tick.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter_rust_bridge: 2.12.0
+  ffi: ^2.1.0

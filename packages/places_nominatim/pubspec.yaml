@@ -1,0 +1,11 @@
+name: kartha_places_nominatim
+description: Geocoding via OpenStreetMap Nominatim.
+publish_to: none
+version: 0.1.0
+environment:
+  sdk: ^3.8.0
+dependencies:
+  kartha_core:
+    path: ../core
+dev_dependencies:
+  test: ^1.25.0

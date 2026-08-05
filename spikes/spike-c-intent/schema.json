@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TripIntent v1",
+  "description": "What the parsing model must produce from a French utterance. v1 resolves the eight ambiguities Spike C found in v0 — see FINDINGS.md §4. Guiding rule: the parser reports what the utterance SAYS; the resolver applies context (saved places, current trip, user data) afterwards. Anything the parser cannot know from the sentence alone must not be in the schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["reject", "destination", "stops", "hard", "soft"],
+  "properties": {
+    "reject": {
+      "type": "boolean",
+      "description": "true ONLY when the utterance is not about a journey at all (weather, music, cancelling, asking about the trip in progress). A statement about vehicle state -- battery level, fuel level, being tired -- is NOT a reject: it is a constraint or preference."
+    },
+    "reject_reason": {
+      "type": ["string", "null"],
+      "enum": ["not_navigation", "trip_status_query", "cancel", null]
+    },
+    "origin": {
+      "description": "null means the current location, which is the overwhelmingly common case.",
+      "oneOf": [{"type": "null"}, {"$ref": "#/$defs/place"}]
+    },
+    "destination": {
+      "description": "THREE distinct states, which v0 conflated:\n  null                  -- the utterance names no destination and asks for no journey. It modifies the constraints or preferences of the current/next trip. e.g. « prends la route côtière », « je préfère rouler de nuit ».\n  {kind: 'unspecified'} -- the user asks for a journey but names no endpoint, so the planner must choose one. e.g. « fais-moi découvrir une belle route », « emmène-moi quelque part de sympa ».\n  any other kind        -- a destination was named or described.",
+      "oneOf": [{"type": "null"}, {"$ref": "#/$defs/place"}]
+    },
+    "stops": {
+      "type": "array",
+      "description": "STOP-VERSUS-DESTINATION RULE (v0 had none): a place goes in `stops` only when the utterance marks it as en route -- « passe par », « sur la route », « en chemin », « arrête-toi à », « avant de rentrer ». With no such marker, a single place is the DESTINATION, even when the sentence sounds like an errand. « Je dois récupérer un colis » is a destination; « passe par une station-service » is a stop.\n\nThis is decidable from the sentence alone, which is the point.",
+      "items": {
+        "allOf": [{"$ref": "#/$defs/place"}],
+        "properties": {
+          "dwell_min": {"type": ["integer", "null"]},
+          "before": {"type": ["string", "null"], "description": "HH:MM local, 24h"}
+        }
+      }
+    },
+    "hard": {
+      "type": "array",
+      "description": "Constraints that make a route infeasible rather than merely worse. An unsatisfiable hard constraint is a reportable outcome, never something to approximate away.",
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": {
+            "enum": [
+              "arrive_before", "depart_after", "avoid_tolls", "avoid_highways",
+              "avoid_ferries", "avoid_zfe", "vehicle_profile", "battery_pct", "max_range_km"
+            ]
+          },
+          "value": {
+            "description": "Formats are fixed (v0 left these open and every model invented its own):\n  arrive_before -- \"HH:MM\" 24h, e.g. \"18:00\"\n  depart_after  -- \"HH:MM\" for a clock time, or \"+Nmin\" / \"+Nh\" for a relative delay, e.g. \"+20min\"\n  vehicle_profile -- one of the enum below\n  battery_pct   -- integer 0..100\n  max_range_km  -- number\n  avoid_zfe     -- the name of the zone or city when the utterance gives one, e.g. \"Marseille\"; omit only if none is named\n  avoid_tolls / avoid_highways / avoid_ferries -- omit the value entirely"
+          }
+        }
+      }
+    },
+    "soft": {
+      "type": "object",
+      "description": "Weights in the scoring objective, 0..1. Absent key means zero. Preferences, never feasibility.\n\nNOTE: proximity lives HERE, not in filters. « la plus proche », « pas trop loin » => {\"short\": 1.0}. v0 modelled it both ways; a weight is actionable by the planner and a filter string is not.",
+      "additionalProperties": false,
+      "properties": {
+        "scenic": {"type": "number"},
+        "low_stress": {"type": "number"},
+        "night": {"type": "number"},
+        "fuel_economy": {"type": "number"},
+        "avoid_traffic": {"type": "number"},
+        "fast": {"type": "number"},
+        "short": {"type": "number"}
+      }
+    }
+  },
+  "$defs": {
+    "place": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "enum": ["current", "saved", "named", "category", "unspecified"],
+          "description": "saved   -- ONLY \"home\" and \"work\". v0 let the model guess whether « l'école » was a personal saved place; it cannot know. Everything else that is not a proper name is a category, and the resolver matches it against the user's saved places afterwards.\nnamed   -- a geocodable proper name: « Aix-en-Provence », « gare Saint-Charles ».\ncategory -- a POI class from the vocabulary below.\nunspecified -- a journey with no named endpoint."
+        },
+        "value": {
+          "type": ["string", "null"],
+          "description": "For kind=saved: \"home\" | \"work\".\nFor kind=category: one of fuel, ev_charger, cafe, restaurant, supermarket, pharmacy, parking, parcel_locker, school, hotel, toilets, bakery, hospital, atm. Use the English token, not the French word: « station-service » => \"fuel\".\nFor kind=named: the proper name as written."
+        },
+        "near": {
+          "type": ["string", "null"],
+          "description": "Spatial anchor for a category search: « un parking près du Vieux-Port » => value \"parking\", near \"Vieux-Port\". v0 forced this into a filter string with no defined syntax."
+        },
+        "filters": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Fixed vocabulary (v0 left this open and the corpus invented names): parking, open_now, open_on_arrival, ev_charger, drive_through, wheelchair, cheap, italian, chinese, japanese, french, vegetarian, halal, kosher.\nDo NOT put proximity here -- that is soft.short."
+          }
+        }
+      }
+    }
+  }
+}

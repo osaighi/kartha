@@ -1,0 +1,46 @@
+name: kartha_app
+description: Kartha — the open source navigation copilot.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  kartha_core:
+    path: ../core
+  kartha_llm_ollama:
+    path: ../llm_ollama
+  kartha_places_nominatim:
+    path: ../places_nominatim
+  kartha_places_tomtom:
+    path: ../places_tomtom
+  kartha_routing_tomtom:
+    path: ../routing_tomtom
+  kartha_routing_valhalla:
+    path: ../routing_valhalla
+  kartha_weather_openmeteo:
+    path: ../weather_openmeteo
+  maplibre_gl: ^0.26.0
+  geolocator: ^14.0.0
+  geolocator_android: ^5.0.0
+  flutter_tts: ^4.2.0
+  speech_to_text: ^7.0.0
+  shared_preferences: ^2.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+dependency_overrides:
+  # geolocator_linux drags in package_info_plus, which is irrelevant on Android
+  # yet still registered. Version 9 compiles its Kotlin but does not export it
+  # on the compile classpath under AGP 9, so the generated registrant cannot
+  # see the class. 10.x fixes the export.
+  package_info_plus: ^10.0.0

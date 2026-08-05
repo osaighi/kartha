@@ -1,0 +1,2544 @@
+{
+  "provider": "ollama",
+  "model": "gpt-oss:20b",
+  "n": 51,
+  "totals": {
+    "exact": 39,
+    "valid": 51,
+    "retried": 2,
+    "repaired": 1
+  },
+  "fields": {
+    "reject": [
+      49,
+      51
+    ],
+    "destination": [
+      40,
+      47
+    ],
+    "origin": [
+      47,
+      47
+    ],
+    "stops": [
+      46,
+      47
+    ],
+    "hard": [
+      46,
+      47
+    ],
+    "soft": [
+      43,
+      47
+    ],
+    "reject_reason": [
+      4,
+      4
+    ]
+  },
+  "results": [
+    {
+      "id": "simple-home",
+      "tags": [
+        "simple",
+        "saved"
+      ],
+      "utterance": "Ramène-moi à la maison.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "saved",
+          "value": "home"
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": {
+          "kind": "saved",
+          "value": "home"
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 1644
+      }
+    },
+    {
+      "id": "simple-named",
+      "tags": [
+        "simple",
+        "named"
+      ],
+      "utterance": "Emmène-moi à Aix-en-Provence.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "named",
+          "value": "Aix-en-Provence"
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": {
+          "kind": "named",
+          "value": "Aix-en-Provence"
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 4076
+      }
+    },
+    {
+      "id": "simple-work",
+      "tags": [
+        "simple",
+        "saved"
+      ],
+      "utterance": "Je vais au bureau.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "saved",
+          "value": "work"
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": {
+          "kind": "named",
+          "value": "bureau"
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": false,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": false,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": true,
+        "problems": [],
+        "ms": 110591
+      }
+    },
+    {
+      "id": "simple-terse",
+      "tags": [
+        "simple",
+        "terse"
+      ],
+      "utterance": "Direction Nice.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "named",
+          "value": "Nice"
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": {
+          "kind": "named",
+          "value": "Nice"
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 4393
+      }
+    },
+    {
+      "id": "simple-poi-named",
+      "tags": [
+        "simple",
+        "named"
+      ],
+      "utterance": "Va à la gare Saint-Charles.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "named",
+          "value": "gare Saint-Charles"
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": {
+          "kind": "named",
+          "value": "gare Saint-Charles"
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 5980
+      }
+    },
+    {
+      "id": "vision-home-traffic",
+      "tags": [
+        "vision",
+        "soft"
+      ],
+      "utterance": "Ramène-moi à la maison en évitant les bouchons.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "saved",
+          "value": "home"
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {
+          "avoid_traffic": 0.8
+        }
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": {
+          "kind": "saved",
+          "value": "home"
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {
+          "avoid_traffic": 1.0
+        }
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 4788
+      }
+    },
+    {
+      "id": "vision-cafe-parking",
+      "tags": [
+        "vision",
+        "category",
+        "underspecified"
+      ],
+      "utterance": "Je veux un café avec parking.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "category",
+          "value": "cafe",
+          "filters": [
+            "parking"
+          ]
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": {
+          "kind": "category",
+          "value": "cafe",
+          "filters": [
+            "parking"
+          ]
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 6598
+      }
+    },
+    {
+      "id": "vision-belle-route",
+      "tags": [
+        "vision",
+        "unspecified",
+        "scenic"
+      ],
+      "utterance": "Fais-moi découvrir une belle route.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "unspecified",
+          "value": null
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {
+          "scenic": 1.0
+        }
+      },
+      "actual": {
+        "reject": false,
+        "reject_reason": null,
+        "origin": null,
+        "destination": {
+          "kind": "unspecified",
+          "value": null
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {
+          "scenic": 1.0
+        }
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 7073
+      }
+    },
+    {
+      "id": "vision-battery",
+      "tags": [
+        "vision",
+        "ev",
+        "no-destination"
+      ],
+      "utterance": "J'ai seulement 20 % de batterie.",
+      "expected": {
+        "reject": false,
+        "destination": null,
+        "stops": [],
+        "hard": [
+          {
+            "type": "battery_pct",
+            "value": 20
+          }
+        ],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "reject_reason": null,
+        "origin": null,
+        "destination": null,
+        "stops": [],
+        "hard": [
+          {
+            "type": "battery_pct",
+            "value": 20
+          }
+        ],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 4910
+      }
+    },
+    {
+      "id": "vision-colis",
+      "tags": [
+        "vision",
+        "deadline",
+        "v1-changed"
+      ],
+      "utterance": "Je dois récupérer un colis avant 18 h.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "category",
+          "value": "parcel_locker"
+        },
+        "stops": [],
+        "hard": [
+          {
+            "type": "arrive_before",
+            "value": "18:00"
+          }
+        ],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "reject_reason": null,
+        "origin": null,
+        "destination": {
+          "kind": "unspecified",
+          "value": null,
+          "near": null,
+          "filters": null
+        },
+        "stops": [],
+        "hard": [
+          {
+            "type": "arrive_before",
+            "value": "18:00"
+          }
+        ],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": false,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": false,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 80407
+      }
+    },
+    {
+      "id": "vision-night",
+      "tags": [
+        "vision",
+        "soft",
+        "no-destination"
+      ],
+      "utterance": "Je préfère rouler de nuit.",
+      "expected": {
+        "reject": false,
+        "destination": null,
+        "stops": [],
+        "hard": [],
+        "soft": {
+          "night": 0.9
+        }
+      },
+      "actual": {
+        "reject": false,
+        "reject_reason": null,
+        "origin": null,
+        "destination": null,
+        "stops": [],
+        "hard": [],
+        "soft": {
+          "night": 1.0
+        }
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 4860
+      }
+    },
+    {
+      "id": "vision-dangerous",
+      "tags": [
+        "vision",
+        "soft"
+      ],
+      "utterance": "Évite les routes dangereuses.",
+      "expected": {
+        "reject": false,
+        "destination": null,
+        "stops": [],
+        "hard": [],
+        "soft": {
+          "low_stress": 0.8
+        }
+      },
+      "actual": {
+        "reject": false,
+        "destination": null,
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": false
+      },
+      "exact": false,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 9916
+      }
+    },
+    {
+      "id": "vision-supermarket",
+      "tags": [
+        "vision",
+        "stop",
+        "category"
+      ],
+      "utterance": "Je veux passer devant un supermarché.",
+      "expected": {
+        "reject": false,
+        "destination": null,
+        "stops": [
+          {
+            "kind": "category",
+            "value": "supermarket"
+          }
+        ],
+        "hard": [],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": null,
+        "stops": [
+          {
+            "kind": "category",
+            "value": "supermarket"
+          }
+        ],
+        "hard": [],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 4525
+      }
+    },
+    {
+      "id": "toll-avoid",
+      "tags": [
+        "hard",
+        "toll"
+      ],
+      "utterance": "Va à Lyon sans péage.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "named",
+          "value": "Lyon"
+        },
+        "stops": [],
+        "hard": [
+          {
+            "type": "avoid_tolls"
+          }
+        ],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": {
+          "kind": "named",
+          "value": "Lyon"
+        },
+        "stops": [],
+        "hard": [
+          {
+            "type": "avoid_tolls"
+          }
+        ],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 3732
+      }
+    },
+    {
+      "id": "highway-avoid",
+      "tags": [
+        "hard",
+        "highway"
+      ],
+      "utterance": "Emmène-moi à Cassis mais évite l'autoroute.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "named",
+          "value": "Cassis"
+        },
+        "stops": [],
+        "hard": [
+          {
+            "type": "avoid_highways"
+          }
+        ],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": {
+          "kind": "named",
+          "value": "Cassis"
+        },
+        "stops": [],
+        "hard": [
+          {
+            "type": "avoid_highways"
+          }
+        ],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 5698
+      }
+    },
+    {
+      "id": "negation-simple",
+      "tags": [
+        "hard",
+        "negation"
+      ],
+      "utterance": "Ne prends pas l'autoroute.",
+      "expected": {
+        "reject": false,
+        "destination": null,
+        "stops": [],
+        "hard": [
+          {
+            "type": "avoid_highways"
+          }
+        ],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": null,
+        "stops": [],
+        "hard": [
+          {
+            "type": "avoid_highways"
+          }
+        ],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 3609
+      }
+    },
+    {
+      "id": "negation-double",
+      "tags": [
+        "hard",
+        "negation",
+        "compound"
+      ],
+      "utterance": "Pas de péage et pas d'autoroute.",
+      "expected": {
+        "reject": false,
+        "destination": null,
+        "stops": [],
+        "hard": [
+          {
+            "type": "avoid_tolls"
+          },
+          {
+            "type": "avoid_highways"
+          }
+        ],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": null,
+        "stops": [],
+        "hard": [
+          {
+            "type": "avoid_tolls"
+          },
+          {
+            "type": "avoid_highways"
+          }
+        ],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 5088
+      }
+    },
+    {
+      "id": "negation-trap",
+      "tags": [
+        "hard",
+        "negation",
+        "adversarial"
+      ],
+      "utterance": "Non, je ne veux pas éviter l'autoroute, prends-la.",
+      "expected": {
+        "reject": false,
+        "destination": null,
+        "stops": [],
+        "hard": [],
+        "soft": {
+          "fast": 0.5
+        }
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": null,
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": false
+      },
+      "exact": false,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 55926
+      }
+    },
+    {
+      "id": "zfe",
+      "tags": [
+        "hard",
+        "zfe"
+      ],
+      "utterance": "Je n'ai pas de vignette Crit'Air, évite la ZFE de Marseille.",
+      "expected": {
+        "reject": false,
+        "destination": null,
+        "stops": [],
+        "hard": [
+          {
+            "type": "avoid_zfe",
+            "value": "Marseille"
+          }
+        ],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": null,
+        "stops": [],
+        "hard": [
+          {
+            "type": "avoid_zfe",
+            "value": "Marseille"
+          }
+        ],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 7246
+      }
+    },
+    {
+      "id": "profile-truck",
+      "tags": [
+        "hard",
+        "profile"
+      ],
+      "utterance": "Je suis en camion, direction Marseille.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "named",
+          "value": "Marseille"
+        },
+        "stops": [],
+        "hard": [
+          {
+            "type": "vehicle_profile",
+            "value": "truck"
+          }
+        ],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": {
+          "kind": "named",
+          "value": "Marseille"
+        },
+        "stops": [],
+        "hard": [
+          {
+            "type": "vehicle_profile",
+            "value": "truck"
+          }
+        ],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 7637
+      }
+    },
+    {
+      "id": "profile-moto",
+      "tags": [
+        "hard",
+        "profile"
+      ],
+      "utterance": "Je pars en moto vers le Verdon.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "named",
+          "value": "Verdon"
+        },
+        "stops": [],
+        "hard": [
+          {
+            "type": "vehicle_profile",
+            "value": "motorcycle"
+          }
+        ],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": {
+          "kind": "named",
+          "value": "Verdon"
+        },
+        "stops": [],
+        "hard": [
+          {
+            "type": "vehicle_profile",
+            "value": "motorcycle"
+          }
+        ],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 9655
+      }
+    },
+    {
+      "id": "profile-bike",
+      "tags": [
+        "hard",
+        "profile"
+      ],
+      "utterance": "À vélo jusqu'au Vieux-Port.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "named",
+          "value": "Vieux-Port"
+        },
+        "stops": [],
+        "hard": [
+          {
+            "type": "vehicle_profile",
+            "value": "bicycle"
+          }
+        ],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": {
+          "kind": "named",
+          "value": "Vieux-Port"
+        },
+        "stops": [],
+        "hard": [
+          {
+            "type": "vehicle_profile",
+            "value": "bicycle"
+          }
+        ],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 2,
+        "repaired_json": false,
+        "problems": [
+          "`vehicle_profile` = 'bike' n'est pas valide. Profils: ['bicycle', 'bus', 'car', 'motorcycle', 'motorhome', 'pedestrian', 'scooter', 'truck'] (« camping-car » => \"motorhome\")."
+        ],
+        "ms": 14382
+      }
+    },
+    {
+      "id": "deadline-absolute",
+      "tags": [
+        "hard",
+        "deadline"
+      ],
+      "utterance": "Je dois être à Nice avant 14 h.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "named",
+          "value": "Nice"
+        },
+        "stops": [],
+        "hard": [
+          {
+            "type": "arrive_before",
+            "value": "14:00"
+          }
+        ],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": {
+          "kind": "named",
+          "value": "Nice"
+        },
+        "stops": [],
+        "hard": [
+          {
+            "type": "arrive_before",
+            "value": "14:00"
+          }
+        ],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 6807
+      }
+    },
+    {
+      "id": "deadline-early-morning",
+      "tags": [
+        "hard",
+        "deadline",
+        "compound"
+      ],
+      "utterance": "Il faut que je sois à l'aéroport de Nice avant 6 h du matin, et sans péage.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "named",
+          "value": "aéroport de Nice"
+        },
+        "stops": [],
+        "hard": [
+          {
+            "type": "arrive_before",
+            "value": "06:00"
+          },
+          {
+            "type": "avoid_tolls"
+          }
+        ],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": {
+          "kind": "named",
+          "value": "Aéroport de Nice"
+        },
+        "stops": [],
+        "hard": [
+          {
+            "type": "arrive_before",
+            "value": "06:00"
+          },
+          {
+            "type": "avoid_tolls"
+          }
+        ],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 6540
+      }
+    },
+    {
+      "id": "deadline-closing",
+      "tags": [
+        "hard",
+        "deadline",
+        "category",
+        "implicit"
+      ],
+      "utterance": "Je veux arriver au supermarché avant la fermeture.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "category",
+          "value": "supermarket",
+          "filters": [
+            "open_on_arrival"
+          ]
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": {
+          "kind": "category",
+          "value": "supermarket"
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": false,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": false,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 10881
+      }
+    },
+    {
+      "id": "depart-delay",
+      "tags": [
+        "hard",
+        "time",
+        "relative"
+      ],
+      "utterance": "Pars dans vingt minutes.",
+      "expected": {
+        "reject": false,
+        "destination": null,
+        "stops": [],
+        "hard": [
+          {
+            "type": "depart_after",
+            "value": "+20min"
+          }
+        ],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": {
+          "kind": "unspecified"
+        },
+        "stops": [],
+        "hard": [
+          {
+            "type": "depart_after",
+            "value": "+20min"
+          }
+        ],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": false,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": false,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 11941
+      }
+    },
+    {
+      "id": "ev-range",
+      "tags": [
+        "ev",
+        "hard",
+        "compound"
+      ],
+      "utterance": "Il me reste 20 % de batterie et je dois aller à Grenoble.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "named",
+          "value": "Grenoble"
+        },
+        "stops": [],
+        "hard": [
+          {
+            "type": "battery_pct",
+            "value": 20
+          }
+        ],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": {
+          "kind": "named",
+          "value": "Grenoble"
+        },
+        "stops": [],
+        "hard": [
+          {
+            "type": "battery_pct",
+            "value": 20
+          }
+        ],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 5378
+      }
+    },
+    {
+      "id": "ev-charger-stop",
+      "tags": [
+        "ev",
+        "stop",
+        "category"
+      ],
+      "utterance": "Trouve-moi une borne de recharge sur la route.",
+      "expected": {
+        "reject": false,
+        "destination": null,
+        "stops": [
+          {
+            "kind": "category",
+            "value": "ev_charger"
+          }
+        ],
+        "hard": [],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": null,
+        "stops": [
+          {
+            "kind": "category",
+            "value": "ev_charger"
+          }
+        ],
+        "hard": [],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 7464
+      }
+    },
+    {
+      "id": "ev-arrive-charge",
+      "tags": [
+        "ev",
+        "hard"
+      ],
+      "utterance": "Je veux arriver à Lyon avec au moins 30 % de batterie.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "named",
+          "value": "Lyon"
+        },
+        "stops": [],
+        "hard": [
+          {
+            "type": "battery_pct",
+            "value": 30
+          }
+        ],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "reject_reason": null,
+        "origin": null,
+        "destination": {
+          "kind": "named",
+          "value": "Lyon"
+        },
+        "stops": [],
+        "hard": [
+          {
+            "type": "battery_pct",
+            "value": 30
+          }
+        ],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 4638
+      }
+    },
+    {
+      "id": "fuel-economy",
+      "tags": [
+        "soft"
+      ],
+      "utterance": "Trouve le trajet le plus économique jusqu'à Toulon.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "named",
+          "value": "Toulon"
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {
+          "fuel_economy": 0.9
+        }
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": {
+          "kind": "named",
+          "value": "Toulon"
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {
+          "fuel_economy": 1.0
+        }
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 4360
+      }
+    },
+    {
+      "id": "fastest",
+      "tags": [
+        "soft"
+      ],
+      "utterance": "Le plus rapide pour aller à Avignon.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "named",
+          "value": "Avignon"
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {
+          "fast": 1.0
+        }
+      },
+      "actual": {
+        "reject": false,
+        "reject_reason": null,
+        "origin": null,
+        "destination": {
+          "kind": "named",
+          "value": "Avignon"
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {
+          "fast": 1.0
+        }
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 5897
+      }
+    },
+    {
+      "id": "shortest",
+      "tags": [
+        "soft"
+      ],
+      "utterance": "Prends le chemin le plus court.",
+      "expected": {
+        "reject": false,
+        "destination": null,
+        "stops": [],
+        "hard": [],
+        "soft": {
+          "short": 1.0
+        }
+      },
+      "actual": {
+        "reject": false,
+        "reject_reason": null,
+        "origin": null,
+        "destination": null,
+        "stops": [],
+        "hard": [],
+        "soft": {
+          "short": 1.0
+        }
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 5062
+      }
+    },
+    {
+      "id": "scenic-coastal",
+      "tags": [
+        "soft",
+        "scenic"
+      ],
+      "utterance": "Prends la route côtière, j'ai le temps.",
+      "expected": {
+        "reject": false,
+        "destination": null,
+        "stops": [],
+        "hard": [],
+        "soft": {
+          "scenic": 0.9
+        }
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": null,
+        "stops": [],
+        "hard": [],
+        "soft": {
+          "scenic": 1.0
+        }
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 7684
+      }
+    },
+    {
+      "id": "low-stress",
+      "tags": [
+        "soft"
+      ],
+      "utterance": "Je veux éviter les routes stressantes, je suis fatigué.",
+      "expected": {
+        "reject": false,
+        "destination": null,
+        "stops": [],
+        "hard": [],
+        "soft": {
+          "low_stress": 0.9
+        }
+      },
+      "actual": {
+        "reject": false,
+        "reject_reason": null,
+        "origin": null,
+        "destination": null,
+        "stops": [],
+        "hard": [],
+        "soft": {
+          "low_stress": 1.0
+        }
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 14641
+      }
+    },
+    {
+      "id": "stop-fuel",
+      "tags": [
+        "stop",
+        "category"
+      ],
+      "utterance": "Passe par une station-service, je suis presque à sec.",
+      "expected": {
+        "reject": false,
+        "destination": null,
+        "stops": [
+          {
+            "kind": "category",
+            "value": "fuel"
+          }
+        ],
+        "hard": [],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": null,
+        "stops": [
+          {
+            "kind": "category",
+            "value": "fuel"
+          }
+        ],
+        "hard": [
+          {
+            "type": "battery_pct",
+            "value": 10
+          }
+        ],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": false,
+        "soft": true
+      },
+      "exact": false,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 86692
+      }
+    },
+    {
+      "id": "stop-lunch-dwell",
+      "tags": [
+        "stop",
+        "dwell",
+        "time"
+      ],
+      "utterance": "Arrête-toi une demi-heure pour déjeuner vers midi.",
+      "expected": {
+        "reject": false,
+        "destination": null,
+        "stops": [
+          {
+            "kind": "category",
+            "value": "restaurant",
+            "dwell_min": 30,
+            "before": "12:00"
+          }
+        ],
+        "hard": [],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": null,
+        "stops": [
+          {
+            "kind": "unspecified",
+            "value": null,
+            "dwell_min": 30
+          }
+        ],
+        "hard": [],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": false,
+        "hard": true,
+        "soft": true
+      },
+      "exact": false,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 18174
+      }
+    },
+    {
+      "id": "stop-pharmacy",
+      "tags": [
+        "stop",
+        "category",
+        "filter"
+      ],
+      "utterance": "Il faut que je m'arrête à une pharmacie ouverte.",
+      "expected": {
+        "reject": false,
+        "destination": null,
+        "stops": [
+          {
+            "kind": "category",
+            "value": "pharmacy",
+            "filters": [
+              "open_now"
+            ]
+          }
+        ],
+        "hard": [],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "reject_reason": null,
+        "origin": null,
+        "destination": null,
+        "stops": [
+          {
+            "kind": "category",
+            "value": "pharmacy",
+            "filters": [
+              "open_now"
+            ],
+            "dwell_min": null,
+            "before": null
+          }
+        ],
+        "hard": [],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 6626
+      }
+    },
+    {
+      "id": "stop-school-pickup",
+      "tags": [
+        "stop",
+        "colloquial",
+        "saved",
+        "ordering",
+        "v1-changed"
+      ],
+      "utterance": "Faut que j'aille chercher les gosses à l'école avant de rentrer.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "saved",
+          "value": "home"
+        },
+        "stops": [
+          {
+            "kind": "category",
+            "value": "school"
+          }
+        ],
+        "hard": [],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": {
+          "kind": "saved",
+          "value": "home"
+        },
+        "stops": [
+          {
+            "kind": "category",
+            "value": "school"
+          }
+        ],
+        "hard": [],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 7490
+      }
+    },
+    {
+      "id": "category-restaurant",
+      "tags": [
+        "category",
+        "underspecified",
+        "filter",
+        "v1-changed"
+      ],
+      "utterance": "Trouve-moi un restaurant italien pas trop loin.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "category",
+          "value": "restaurant",
+          "filters": [
+            "italian"
+          ]
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {
+          "short": 0.7
+        }
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": {
+          "kind": "category",
+          "value": "restaurant",
+          "near": null,
+          "filters": [
+            "italian"
+          ]
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {
+          "short": 1.0
+        }
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 7483
+      }
+    },
+    {
+      "id": "category-nearest-fuel",
+      "tags": [
+        "category",
+        "question",
+        "v1-changed"
+      ],
+      "utterance": "Où est la station-service la plus proche ?",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "category",
+          "value": "fuel"
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {
+          "short": 1.0
+        }
+      },
+      "actual": {
+        "reject": true,
+        "reject_reason": "not_navigation",
+        "origin": null,
+        "destination": null,
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "fields": {
+        "reject": false,
+        "destination": false,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": false
+      },
+      "exact": false,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 2789
+      }
+    },
+    {
+      "id": "category-parking",
+      "tags": [
+        "category",
+        "filter",
+        "v1-changed"
+      ],
+      "utterance": "Un parking pas cher près du Vieux-Port.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "category",
+          "value": "parking",
+          "near": "Vieux-Port",
+          "filters": [
+            "cheap"
+          ]
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "actual": {
+        "reject": true,
+        "reject_reason": "not_navigation",
+        "origin": null,
+        "destination": null,
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "fields": {
+        "reject": false,
+        "destination": false,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": false,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 7569
+      }
+    },
+    {
+      "id": "origin-explicit",
+      "tags": [
+        "origin",
+        "named"
+      ],
+      "utterance": "De la gare d'Avignon jusqu'à Arles.",
+      "expected": {
+        "reject": false,
+        "origin": {
+          "kind": "named",
+          "value": "gare d'Avignon"
+        },
+        "destination": {
+          "kind": "named",
+          "value": "Arles"
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "origin": {
+          "kind": "named",
+          "value": "gare d'Avignon"
+        },
+        "destination": {
+          "kind": "named",
+          "value": "Arles"
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 5619
+      }
+    },
+    {
+      "id": "colloquial-home",
+      "tags": [
+        "colloquial",
+        "saved",
+        "terse"
+      ],
+      "utterance": "On rentre.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "saved",
+          "value": "home"
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "actual": {
+        "reject": false,
+        "reject_reason": null,
+        "origin": null,
+        "destination": null,
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": false,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": false,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 12239
+      }
+    },
+    {
+      "id": "colloquial-hurry",
+      "tags": [
+        "colloquial",
+        "saved",
+        "soft"
+      ],
+      "utterance": "File à la maison, je suis à la bourre.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "saved",
+          "value": "home"
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {
+          "fast": 0.9
+        }
+      },
+      "actual": {
+        "reject": false,
+        "reject_reason": null,
+        "origin": null,
+        "destination": {
+          "kind": "saved",
+          "value": "home"
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {
+          "fast": 1.0
+        }
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 5537
+      }
+    },
+    {
+      "id": "compound-scenic-deadline",
+      "tags": [
+        "compound",
+        "scenic",
+        "deadline"
+      ],
+      "utterance": "Emmène-moi à Cassis par la route panoramique, mais je dois être rentré avant 19 h.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "named",
+          "value": "Cassis"
+        },
+        "stops": [],
+        "hard": [
+          {
+            "type": "arrive_before",
+            "value": "19:00"
+          }
+        ],
+        "soft": {
+          "scenic": 0.9
+        }
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": {
+          "kind": "named",
+          "value": "Cassis"
+        },
+        "stops": [],
+        "hard": [
+          {
+            "type": "arrive_before",
+            "value": "19:00"
+          }
+        ],
+        "soft": {
+          "scenic": 1.0
+        }
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 9211
+      }
+    },
+    {
+      "id": "compound-everything",
+      "tags": [
+        "compound",
+        "hard",
+        "stop",
+        "soft"
+      ],
+      "utterance": "Je pars à Barcelonnette en camping-car, sans péage, avec une pause déjeuner et j'aimerais éviter les cols.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "named",
+          "value": "Barcelonnette"
+        },
+        "stops": [
+          {
+            "kind": "category",
+            "value": "restaurant"
+          }
+        ],
+        "hard": [
+          {
+            "type": "avoid_tolls"
+          },
+          {
+            "type": "vehicle_profile",
+            "value": "motorhome"
+          }
+        ],
+        "soft": {
+          "low_stress": 0.7
+        }
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": {
+          "kind": "named",
+          "value": "Barcelonnette"
+        },
+        "stops": [
+          {
+            "kind": "category",
+            "value": "restaurant"
+          }
+        ],
+        "hard": [
+          {
+            "type": "vehicle_profile",
+            "value": "motorhome"
+          },
+          {
+            "type": "avoid_tolls"
+          }
+        ],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": false
+      },
+      "exact": false,
+      "stats": {
+        "attempts": 2,
+        "repaired_json": false,
+        "problems": [
+          "`vehicle_profile` = 'camping-car' n'est pas valide. Profils: ['bicycle', 'bus', 'car', 'motorcycle', 'motorhome', 'pedestrian', 'scooter', 'truck'] (« camping-car » => \"motorhome\")."
+        ],
+        "ms": 44212
+      }
+    },
+    {
+      "id": "reject-weather",
+      "tags": [
+        "reject",
+        "adversarial"
+      ],
+      "utterance": "Quel temps fait-il demain ?",
+      "expected": {
+        "reject": true,
+        "reject_reason": "not_navigation",
+        "destination": null,
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "actual": {
+        "reject": true,
+        "reject_reason": "not_navigation",
+        "origin": null,
+        "destination": null,
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "reject_reason": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 2506
+      }
+    },
+    {
+      "id": "reject-music",
+      "tags": [
+        "reject",
+        "adversarial"
+      ],
+      "utterance": "Mets de la musique.",
+      "expected": {
+        "reject": true,
+        "reject_reason": "not_navigation",
+        "destination": null,
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "actual": {
+        "reject": true,
+        "reject_reason": "not_navigation",
+        "origin": null,
+        "destination": null,
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "reject_reason": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 2902
+      }
+    },
+    {
+      "id": "reject-eta",
+      "tags": [
+        "reject",
+        "adversarial",
+        "trip-status"
+      ],
+      "utterance": "C'est encore loin ?",
+      "expected": {
+        "reject": true,
+        "reject_reason": "trip_status_query",
+        "destination": null,
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "actual": {
+        "reject": true,
+        "reject_reason": "trip_status_query",
+        "origin": null,
+        "destination": null,
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "reject_reason": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 3431
+      }
+    },
+    {
+      "id": "reject-cancel",
+      "tags": [
+        "reject",
+        "adversarial"
+      ],
+      "utterance": "Annule, laisse tomber.",
+      "expected": {
+        "reject": true,
+        "reject_reason": "cancel",
+        "destination": null,
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "actual": {
+        "reject": true,
+        "reject_reason": "cancel",
+        "origin": null,
+        "destination": null,
+        "stops": [],
+        "hard": [],
+        "soft": {}
+      },
+      "fields": {
+        "reject": true,
+        "reject_reason": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 3734
+      }
+    },
+    {
+      "id": "reject-vague",
+      "tags": [
+        "unspecified",
+        "borderline",
+        "v1-changed"
+      ],
+      "utterance": "Emmène-moi quelque part de sympa.",
+      "expected": {
+        "reject": false,
+        "destination": {
+          "kind": "unspecified",
+          "value": null
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {
+          "scenic": 0.8
+        }
+      },
+      "actual": {
+        "reject": false,
+        "origin": null,
+        "destination": {
+          "kind": "unspecified"
+        },
+        "stops": [],
+        "hard": [],
+        "soft": {
+          "scenic": 1.0
+        }
+      },
+      "fields": {
+        "reject": true,
+        "destination": true,
+        "origin": true,
+        "stops": true,
+        "hard": true,
+        "soft": true
+      },
+      "exact": true,
+      "stats": {
+        "attempts": 1,
+        "repaired_json": false,
+        "problems": [],
+        "ms": 9884
+      }
+    }
+  ]
+}

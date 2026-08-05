@@ -1,0 +1,13 @@
+[package]
+name = "kartha_nav"
+version = "0.1.0"
+edition = "2021"
+
+# Thin shim over the Ferrostar core. Default features pull in uniffi, which we
+# do not want for a flutter_rust_bridge binding — frb generates its own FFI.
+[dependencies]
+ferrostar = { version = "0.53", default-features = false, features = ["std"] }
+serde_json = "1"
+
+[lib]
+crate-type = ["lib"]

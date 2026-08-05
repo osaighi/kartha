@@ -1,0 +1,60 @@
+.DS_Store
+*.log
+
+# Python (spike harnesses)
+__pycache__/
+*.pyc
+
+# Dart / Flutter
+.dart_tool/
+.packages
+build/
+pubspec.lock
+*.iml
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Melos
+pubspec_overrides.yaml
+
+# Rust (Ferrostar shim)
+target/
+
+# Native
+.gradle/
+local.properties
+*.jks
+ios/Pods/
+ios/.symlinks/
+*.xcuserstate
+
+# Local config and secrets
+.env
+.env.local
+*.local.yaml
+
+# OSM extracts and routing tiles — never commit these
+data/
+valhalla_tiles/
+*.osm.pbf
+
+# Rust build output (spike A)
+spikes/spike-a-ferrostar/rust/target/
+spikes/spike-a-ferrostar/frb/rust/target/
+spikes/spike-a-ferrostar/frb/dart/.dart_tool/
+packages/*/.dart_tool/
+packages/*/pubspec.lock
+
+# Flutter app build output and local signing
+packages/app/build/
+packages/app/.dart_tool/
+packages/app/android/key.properties
+packages/app/android/.gradle/
+*.jks
+
+# API keys — never commit (injected at build via --dart-define)
+.kartha-secrets
+
+# Built app binaries
+*.apk
+*.aab

@@ -1,0 +1,14 @@
+name: kartha_routing_contract
+description: >-
+  The shared contract every RoutingPort adapter must satisfy, so "any provider
+  can be swapped" is a test that runs rather than a claim in a README.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  kartha_core:
+    path: ../core
+  test: ^1.25.0

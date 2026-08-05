@@ -1,0 +1,6 @@
+# Cross-compiling the Ferrostar shim for Android. The NDK ships per-API-level
+# clang wrappers; 24 matches the app's minSdk floor and is what the linker
+# needs to resolve against.
+[target.aarch64-linux-android]
+ar = "/opt/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ar"
+linker = "/opt/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang"

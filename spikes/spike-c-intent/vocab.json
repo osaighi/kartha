@@ -1,0 +1,28 @@
+{
+  "_comment": "Controlled vocabulary for POI categories and value formats. Spike C's main finding: without this, models are penalised for saying 'station-service' when the corpus wanted 'fuel' — a vocabulary disagreement, not a comprehension failure. Production needs this table regardless of scoring, because downstream POI lookup must map one category to one OSM tag.",
+
+  "categories": {
+    "fuel": ["station-service", "station service", "gas_station", "gas station", "essence", "petrol_station", "station"],
+    "ev_charger": ["borne", "borne de recharge", "borne_de_recharge", "charging_station", "charging station", "ev_charging", "recharge", "chargepoint"],
+    "cafe": ["café", "coffee", "coffee_shop", "bar"],
+    "restaurant": ["restaurant", "resto", "diner"],
+    "supermarket": ["supermarché", "supermarket", "grocery", "grocery_store", "epicerie"],
+    "pharmacy": ["pharmacie", "pharmacy", "chemist"],
+    "parking": ["parking", "car_park", "parking_lot"],
+    "parcel_locker": ["parcel_pickup", "parcel", "colis", "point_relais", "pickup_point", "package", "parcel_point", "relay_point"],
+    "school": ["école", "ecole", "school"],
+    "hotel": ["hôtel", "hotel", "lodging"],
+    "toilets": ["toilettes", "wc", "restroom"]
+  },
+
+  "durations": {
+    "_comment": "Relative departure/arrival offsets. The schema never specified a format, so every model invented one.",
+    "+20min": ["20m", "20min", "T+20min", "PT20M", "+20m", "20 minutes", "+00:20"]
+  },
+
+  "filters": {
+    "nearby": ["near", "proche", "close", "nearest", "plus proche", "pas trop loin"],
+    "open_now": ["ouvert", "open", "currently_open"],
+    "italian": ["italien", "italian", "cuisine:italian"]
+  }
+}
