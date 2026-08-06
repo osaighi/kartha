@@ -1,137 +1,177 @@
 # Kartha
 
-**The open source navigation copilot.**
-*Tu parles. L'IA construit l'itinéraire.*
+**The open-source, AI-native navigation copilot.** *You speak. The AI builds the route.*
 
-Un GPS calcule le chemin le plus rapide. Un humain, lui, veut parfois éviter les bouchons, trouver un
-café avec parking, arriver avant une fermeture, recharger sa voiture, ou simplement rouler sur une
-belle route. Kartha comprend l'intention, pas seulement la destination.
+A GPS computes the fastest path. A person sometimes wants to avoid traffic, find a café with parking,
+arrive before a shop closes, charge the car, or simply take a nicer road. Kartha understands the
+**intent**, not just the destination.
 
-> **État : Phase 0 terminée, le code commence.** Les trois spikes de dérisquage ont répondu, et
-> aucune décision d'architecture n'est plus en suspens. Le premier package —
-> [`packages/core`](packages/core), le domaine en Dart pur — existe et passe ses tests. **Il n'y a pas
-> encore d'application.**
+> **Status — working Android app, early alpha.** The pure-Dart domain core is tested, the adapters
+> (routing, places, weather, LLM) are wired behind ports, and the Flutter Android app runs end to end:
+> spoken/typed intent → planned route → turn-by-turn guidance with a conversational copilot. iOS is
+> scaffolded but not yet built; there is no community/reporting backend yet. See
+> [Roadmap](#roadmap--honest-limits).
 
-## Ce que c'est
+---
 
-Une plateforme de navigation où l'IA n'est pas une fonctionnalité mais le cœur. L'utilisateur exprime
-une intention — *« ramène-moi à la maison en évitant les bouchons »*, *« j'ai 20 % de batterie »*,
-*« je dois récupérer un colis avant 18 h »* — et le système construit le trajet correspondant.
+## Why
 
-Le principe technique central : **le modèle analyse, il ne planifie pas.** Il traduit une phrase en
-une intention typée et validée ; la génération et le classement des itinéraires sont du code
-déterministe. C'est ce qui rend le résultat testable, auditable, et compatible avec de petits modèles
-qui peuvent tourner localement.
+Every mainstream GPS answers one question — *what is the fastest way?* Kartha is built around a
+different one — *what does the driver actually want?* — expressed in plain language:
 
-## Documents
+- « Take me home avoiding traffic. »
+- « I want an Italian restaurant with parking on the way. »
+- « I only have 20 % battery. »
+- « Can I still make it before 6 pm? »
+- « Why are you taking me off here? »
 
-| | |
-|---|---|
-| [VISION.md](VISION.md) | Le produit visé, et pourquoi |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | La forme technique et le raisonnement derrière chaque décision |
-| [ROADMAP.md](ROADMAP.md) | Les phases, chacune avec un critère de sortie observable |
+The core technical principle: **the model interprets, it does not plan.** An LLM turns a sentence into
+a typed, validated `TripIntent`; route generation, scoring, EV charge planning and rerouting are
+deterministic Dart. That keeps results testable and auditable, and keeps the door open to small models
+that can run locally. The single LLM does exactly three jobs — **parse** an utterance, **brief** the
+driver at departure, and **answer** questions mid-drive — always grounded on facts the app assembles,
+never inventing a number, place, or ETA.
 
-## Ce qui est déjà mesuré
+## Features
 
-Les spikes de la Phase 0 existent pour remplacer les hypothèses par des chiffres. Deux sur trois sont
-faits.
+Natural-language navigation, contextual on-corridor search, and a conversational assistant, on top of
+a deterministic planner:
 
-**[Spike B — moteur d'itinéraire](spikes/spike-b-valhalla/FINDINGS.md).** Valhalla auto-hébergé, dix
-trajets réels × dix-huit jeux d'options. Le vocabulaire réellement exploitable se réduit à cinq
-leviers, pas des dizaines. Deux surprises : le routage sensible à l'heure est **inerte** sans données
-trafic, ce qui rend `arriveBefore` infaisable en l'état ; et l'itinéraire par défaut du moteur n'est
-pas le plus rapide.
+- **Natural language** — destinations, categories, "nearest open", per-trip avoids (tolls / motorways)
+- **Smart planning** — arrival-time planning ("leave at…"), a break suggestion on drives over 2 h,
+  EV charge-stop planning, and a "leave later, arrive sooner" hint when a jam is clearing
+- **Conversational assistant** — voice or keyboard, mid-drive: "why here?", "how much am I saving?",
+  "will I arrive before 6?", grounded on the live trip
+- **Contextual search** — fuel/POIs **on the route** (with real detour times), restaurants open **at
+  the arrival hour**, EV chargers by connector, parking near the destination
+- **Learns your habits** — repeatedly avoiding tolls or preferring A-roads flips the matching default,
+  with a reversible notice; learned cuisine biases restaurant search (all on-device)
+- **Anticipation** — mid-drive traffic re-check with a "faster route" banner, rain-ahead alerts on the
+  corridor (Open-Meteo), and an incident bypass flow
+- **Explains itself** — deadline verdicts (comfortable / risky / impossible with a confidence band),
+  why a preference was dropped, alternatives with time deltas
+- **Guidance UX** — course-up 3-D camera with approach zoom, route-snapped chevron, speedometer with
+  posted-limit alert, lane guidance, a card-based route list and full step list, day/night maps
 
-**[Spike C — analyse d'intention](spikes/spike-c-intent/FINDINGS.md).** 51 énoncés français, trois
-modèles. Le schéma s'est révélé être le goulot d'étranglement, pas les modèles : après correction,
-`gemma4:31b` passe de 73 % à **96 %**. Environ la moitié du gain est réelle, l'autre vient d'attentes
-que nous avons nous-mêmes redéfinies — la distinction est documentée.
+## Architecture
 
-**[Spike A — cœur de navigation](spikes/spike-a-ferrostar/FINDINGS.md).** Ferrostar validé de bout en
-bout contre notre propre Valhalla : 25 manœuvres sur 25, zéro faux positif hors-route sur 3 223
-points. Le binding Dart est construit et mesuré — `flutter_rust_bridge` l'emporte avec **21,5 µs de
-surcoût par point GPS**, l'état restant en Rust derrière un handle opaque. Restent la
-cross-compilation, iOS et l'appareil réel : de la mise en œuvre, plus de la conception.
+Ports and adapters around a pure-Dart core (see [ARCHITECTURE.md](ARCHITECTURE.md)):
 
-## Le code
+```
+                 ┌──────────────┐
+   utterance ──▶ │  IntentParser│ (LLM: parse · brief · answer)
+                 └──────┬───────┘
+                        ▼  TripIntent (typed, validated)
+                 ┌──────────────┐   deterministic
+                 │   Planner /  │   scoring, EV, ETA,
+                 │   Composer   │   deadline, reroute
+                 └──────┬───────┘
+        RoutingPort ◀───┼───▶ PlacesPort ◀──▶ WeatherPort
+        (TomTom /       │     (TomTom /        (Open-Meteo)
+         Valhalla)      │      Nominatim)
+                        ▼
+        Flutter app · CLI · Android Auto  (one core, many surfaces)
+```
 
-[`packages/core`](packages/core) — le domaine en Dart pur, sans Flutter ni I/O. Contient `TripIntent`
-v1 et son validateur. Le corpus des 51 énoncés du Spike C lui sert de suite de non-régression : si le
-type Dart et le schéma du parser divergent, le test casse.
+The core has no Flutter import and no I/O — everything external arrives through a port, which is what
+lets the phone UI, the CLI and Android Auto share one planner instead of duplicating it.
+
+### Packages
+
+| Package | Role |
+| --- | --- |
+| [`core`](packages/core) | Pure-Dart domain: intent, planning, scoring, guidance, EV, monitoring |
+| [`app`](packages/app) | Flutter Android app (guidance, preview, assistant, settings) |
+| [`cli`](packages/cli) | The full pipeline without a phone |
+| [`routing_tomtom`](packages/routing_tomtom) | Traffic-aware routing, incidents, tolls, arriveAt/departAt |
+| [`routing_valhalla`](packages/routing_valhalla) | Self-hosted, keyless routing; area exclusion for bypasses |
+| [`routing_contract`](packages/routing_contract) | Shared contract every routing adapter must pass |
+| [`places_tomtom`](packages/places_tomtom) | On-corridor & nearby search with detour times, opening hours |
+| [`places_nominatim`](packages/places_nominatim) | OSM geocoding / reverse-geocoding |
+| [`llm_ollama`](packages/llm_ollama) | Ollama Cloud/local adapter for the intent parser |
+| [`weather_openmeteo`](packages/weather_openmeteo) | Keyless rain-along-route via Open-Meteo |
+
+## Build & run
+
+Requirements: Flutter (stable), JDK 21, Android SDK.
+
+API keys are **never** committed. They are injected at build time via `--dart-define`, or entered in
+the app (**Settings → API keys**). Every feature that needs a key degrades cleanly without it, and the
+app reports what is missing rather than failing silently.
 
 ```bash
+# Core tests
 cd packages/core && dart test
+
+# The pipeline, no phone needed
+cd packages/cli && dart run bin/kartha.dart route "take me to Cassis avoiding motorways"
+
+# Android release APK (keys injected at build)
+cd packages/app
+flutter build apk --release --split-per-abi \
+  --dart-define=TOMTOM_KEY=…  \
+  --dart-define=OLLAMA_KEY=…  \
+  --dart-define=VALHALLA_URL=https://valhalla1.openstreetmap.de
 ```
 
-**La CLI** — le pipeline complet sans téléphone :
+Without a TomTom key, routing falls back to a self-hosted Valhalla when one is reachable; without an
+Ollama key, natural-language parsing is simply unavailable and the UI says so.
 
-```bash
-source ~/.kartha-secrets
-cd packages/cli
-dart run bin/kartha.dart route "emmène-moi à Cassis en évitant l'autoroute"
-```
+## Providers & terms
 
-```
-intention   vers Place(named:Cassis), avoid_highways
-destination Cassis, Bouches-du-Rhône, Provence-Alpes-Côte d'Azur, France
+Kartha orchestrates third-party services, each under its own terms. Any deployment must comply with
+them and show the required attributions. Kartha's Apache-2.0 license **does not** cover these
+providers' data, marks, or APIs.
 
-1 itinéraire(s) via valhalla  — un seul corridor possible
-→ 23.2 km  23 min  sans péage  [default/primary]  score 1.00
-```
-
-Valhalla est préféré parce qu'il est gratuit et auto-hébergé ; TomTom n'est
-sollicité que lorsque l'intention exige une capacité qui lui manque — en
-pratique, une échéance.
-
-## Principes
-
-- **IA native** — l'intention est le point d'entrée, pas une surcouche
-- **Open source** — chaque brique est remplaçable, aucun verrou propriétaire
-- **Privacy first** — trois niveaux déclarés par fonctionnalité, du local au tiers, et le choix des
-  modèles est contraint pour que le chemin vers le local reste ouvert
-- **Extensible** — mais l'API de plugins ne sera écrite qu'une fois deux implémentations réelles
-  existantes, pas avant
-
-## Licence
-
-[Apache 2.0](LICENSE). Elle porte une concession de brevet et convient à l'écosystème visé ; une
-licence copyleft lui serait hostile.
-
-Kartha n'est affilié à aucun fournisseur de cartographie, de routage ou de modèles cité dans ces
-documents.
-
-## Fournisseurs & conditions
-
-Kartha orchestre des services tiers, chacun sous ses propres conditions. Tout déploiement doit s'y
-conformer et afficher les attributions requises. La licence Apache-2.0 de Kartha **ne couvre pas** les
-données, marques ou API de ces fournisseurs.
-
-| Fournisseur | Usage dans Kartha | Conditions | Attribution requise |
+| Provider | Used for | Terms | Attribution |
 | --- | --- | --- | --- |
-| **OpenStreetMap** (via [OpenFreeMap](https://openfreemap.org)) | Fond de carte vectoriel | [ODbL](https://www.openstreetmap.org/copyright) | © OpenStreetMap contributors |
-| **TomTom** | Itinéraire, trafic, recherche de lieux, fond de carte optionnel | [Developer Terms](https://developer.tomtom.com/terms-and-conditions) — clé par déploiement, **vérifier les clauses « service concurrent » et cache** | © TomTom |
-| **Open-Meteo** | Pluie sur le parcours | [Terms](https://open-meteo.com/en/terms) (CC-BY, sans clé) | © Open-Meteo |
-| **Ollama Cloud** | Analyse d'intention, briefing, réponses | [Terms](https://ollama.com/) — clé par déploiement | — |
-| **Nominatim** (OSM) | Géocodage inverse | [Usage Policy](https://operations.osmfoundation.org/policies/nominatim/) (1 req/s, User-Agent) | © OpenStreetMap contributors |
+| **OpenStreetMap** (via [OpenFreeMap](https://openfreemap.org)) | Vector base map | [ODbL](https://www.openstreetmap.org/copyright) | © OpenStreetMap contributors |
+| **TomTom** | Routing, traffic, place search, optional base map | [Developer Terms](https://developer.tomtom.com/terms-and-conditions) — per-deployment key; **review the "competing service" and caching clauses** | © TomTom |
+| **Open-Meteo** | Rain along the route | [Terms](https://open-meteo.com/en/terms) (CC-BY, keyless) | © Open-Meteo |
+| **Ollama** | Intent parsing, briefing, answers | [Terms](https://ollama.com/) — per-deployment key | — |
+| **Nominatim** (OSM) | Reverse geocoding | [Usage Policy](https://operations.osmfoundation.org/policies/nominatim/) (1 req/s, User-Agent) | © OpenStreetMap contributors |
 
-Les clés API ne sont **jamais** committées : elles sont injectées au build via `--dart-define` ou
-saisies dans l'app (voir Réglages → Clés API). Avant tout usage commercial ou diffusion large,
-faites relire les conditions de chaque fournisseur — en particulier TomTom — par un conseil.
+Before any commercial use or wide distribution, have each provider's terms — TomTom in particular —
+reviewed by counsel.
 
-## Une exception assumée à l'ouverture
+## The one deliberate proprietary dependency
 
-`arriveBefore` — « je dois être à Nice avant 14 h » — exige du trafic **prédit**, pas du live : il
-faut savoir ce que sera la circulation pendant le trajet, pas ce qu'elle est maintenant. Valhalla sait
-consommer ces profils, mais il n'existe plus de source ouverte pour les produire : le projet
-[Open Traffic](https://github.com/opentraffic/otv2-platform), conçu exactement pour ça, est à
-l'arrêt depuis 2017.
+`arriveBefore` — "I must be in Nice before 2 pm" — needs **predicted** traffic, not live: what the
+roads will be like *during* the trip, not now. Valhalla can consume such profiles, but no open source
+still produces them ([Open Traffic](https://github.com/opentraffic/otv2-platform) has been dormant
+since 2017). Kartha therefore uses **TomTom** for this one capability, via
+[`routing_tomtom`](packages/routing_tomtom). The data is not redistributable: each deployment brings
+its own key, and the feature disables cleanly without one. Everything else works with no key at all.
 
-Kartha utilise donc **TomTom** pour cette seule fonctionnalité, via
-[`packages/routing_tomtom`](packages/routing_tomtom). Les données ne sont pas redistribuables : chaque
-déploiement doit apporter sa propre clé, et la fonctionnalité se désactive proprement sans elle. C'est
-une entorse délibérée au principe « aucun verrou propriétaire », documentée ici plutôt que découverte
-par un contributeur. Tout le reste de la navigation fonctionne sans aucune clé.
+## Roadmap — honest limits
 
-À terme, l'option ouverte est de construire nos propres profils de vitesse à partir des traces GPS des
-utilisateurs — ce qu'ont fait les grands acteurs du secteur — et le `RoutingPort` est conçu pour que ce basculement soit un
-changement de configuration.
+Done: the Android app, the deterministic planner, the three-job LLM, EV charge planning, weather,
+on-device preference learning, and the guidance UX above.
+
+Not done yet:
+- **iOS** — scaffolded, not built (needs a Mac to compile)
+- **Community layer** — no crowdsourced reports (police, hazards, jams); traffic comes from TomTom,
+  not from users. This is the biggest gap versus the incumbents and a server project in its own right.
+- **Live availability** — parking full / charger broken / restaurant closed are not detected live
+- **Toll pricing** — tolls are detected and labelled, but not priced (no cost data)
+
+See [VISION.md](VISION.md) and [ROADMAP.md](ROADMAP.md).
+
+## Principles
+
+- **AI-native** — intent is the entry point, not a bolt-on
+- **Open** — every brick is replaceable; no proprietary lock-in beyond the one documented above
+- **Privacy-first** — local processing preferred; the model choice is constrained so the path to
+  fully-local stays open
+- **Extensible** — but the plugin API will be written only once two real implementations exist
+
+## Contributing
+
+Issues and pull requests are welcome. Please run `dart test` in `packages/core` and
+`flutter analyze` before opening a PR, and keep the core free of Flutter and I/O imports.
+
+## License
+
+[Apache-2.0](LICENSE) — permissive, with an explicit patent grant suited to the intended ecosystem; a
+copyleft license would work against it. Kartha is not affiliated with any mapping, routing, or model
+provider named here.
