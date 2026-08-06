@@ -2,6 +2,12 @@
 
 **The open-source, AI-native navigation copilot.** *You speak. The AI builds the route.*
 
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+![Platform: Android](https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white)
+![Built with Flutter](https://img.shields.io/badge/built%20with-Flutter-02569B?logo=flutter&logoColor=white)
+![Core: pure Dart](https://img.shields.io/badge/core-pure%20Dart-0175C2?logo=dart&logoColor=white)
+[![Contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
 A GPS computes the fastest path. A person sometimes wants to avoid traffic, find a café with parking,
 arrive before a shop closes, charge the car, or simply take a nicer road. Kartha understands the
 **intent**, not just the destination.
