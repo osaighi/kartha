@@ -1,0 +1,14 @@
+Kartha — the open source navigation copilot
+Copyright 2026 Olivier Saighi and Kartha contributors
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+This product relies on third-party services under their own terms; see the
+"Fournisseurs & conditions" section of README.md. Map data and derived
+displays require attribution to those providers (e.g. © OpenStreetMap
+contributors, © TomTom). This NOTICE does not grant any rights to those
+providers' data, marks, or APIs.

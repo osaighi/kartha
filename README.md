@@ -100,6 +100,24 @@ licence copyleft lui serait hostile.
 Kartha n'est affilié à aucun fournisseur de cartographie, de routage ou de modèles cité dans ces
 documents.
 
+## Fournisseurs & conditions
+
+Kartha orchestre des services tiers, chacun sous ses propres conditions. Tout déploiement doit s'y
+conformer et afficher les attributions requises. La licence Apache-2.0 de Kartha **ne couvre pas** les
+données, marques ou API de ces fournisseurs.
+
+| Fournisseur | Usage dans Kartha | Conditions | Attribution requise |
+| --- | --- | --- | --- |
+| **OpenStreetMap** (via [OpenFreeMap](https://openfreemap.org)) | Fond de carte vectoriel | [ODbL](https://www.openstreetmap.org/copyright) | © OpenStreetMap contributors |
+| **TomTom** | Itinéraire, trafic, recherche de lieux, fond de carte optionnel | [Developer Terms](https://developer.tomtom.com/terms-and-conditions) — clé par déploiement, **vérifier les clauses « service concurrent » et cache** | © TomTom |
+| **Open-Meteo** | Pluie sur le parcours | [Terms](https://open-meteo.com/en/terms) (CC-BY, sans clé) | © Open-Meteo |
+| **Ollama Cloud** | Analyse d'intention, briefing, réponses | [Terms](https://ollama.com/) — clé par déploiement | — |
+| **Nominatim** (OSM) | Géocodage inverse | [Usage Policy](https://operations.osmfoundation.org/policies/nominatim/) (1 req/s, User-Agent) | © OpenStreetMap contributors |
+
+Les clés API ne sont **jamais** committées : elles sont injectées au build via `--dart-define` ou
+saisies dans l'app (voir Réglages → Clés API). Avant tout usage commercial ou diffusion large,
+faites relire les conditions de chaque fournisseur — en particulier TomTom — par un conseil.
+
 ## Une exception assumée à l'ouverture
 
 `arriveBefore` — « je dois être à Nice avant 14 h » — exige du trafic **prédit**, pas du live : il
