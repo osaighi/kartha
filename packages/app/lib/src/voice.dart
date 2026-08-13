@@ -119,6 +119,21 @@ class Voice {
 
   bool get canListen => _sttReady;
 
+  /// Make listening available *now*, prompting for the microphone permission if
+  /// it is not yet granted — called when the driver taps "Demander", so the
+  /// request appears in context rather than being a silent no-op. Re-running
+  /// initialize re-requests the permission when a previous attempt was denied
+  /// without "don't ask again"; returns whether the mic is usable afterwards.
+  Future<bool> requestListen() async {
+    if (_sttReady) return true;
+    try {
+      _sttReady = await _stt.initialize();
+    } catch (_) {
+      _sttReady = false;
+    }
+    return _sttReady;
+  }
+
   /// Silence, enforced here rather than at each call site.
   ///
   /// Fifteen places speak, and whether each remembered to check the mute flag

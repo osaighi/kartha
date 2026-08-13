@@ -716,22 +716,27 @@ class _NavScreenState extends State<NavScreen> {
   }
 
   Future<void> _listenAndGo() async {
-    // canListen existed and nothing ever asked it. A phone without a speech
-    // recogniser answered "Rien entendu", which blames the driver for a
-    // silence they did not make and sends them back to try again.
-    if (!_voice.canListen) {
-      setState(
-        () => _status = 'Reconnaissance vocale indisponible. Tapez au clavier.',
-      );
+    // Ask for the microphone permission on the tap. Without a recogniser (or
+    // with the permission refused), fall through to the search sheet so the
+    // driver can type — never a dead-end message.
+    if (!_voice.canListen && !await _voice.requestListen()) {
+      if (mounted) await _openSearch();
       return;
     }
-    setState(() => _status = 'Je vous écoute…');
-    final said = await _voice.listenForUtterance();
-    if (said != null) {
+    if (!mounted) return;
+    setState(() => _listening = true);
+    String? said;
+    try {
+      said = await _voice.listenForUtterance();
+    } finally {
+      if (mounted) setState(() => _listening = false);
+    }
+    if (said != null && said.trim().isNotEmpty) {
       _input.text = said;
       await _go(said);
     } else if (mounted) {
-      setState(() => _status = 'Rien entendu.');
+      // Heard nothing — let them type rather than blaming them for silence.
+      await _openSearch();
     }
   }
 
@@ -814,9 +819,13 @@ class _NavScreenState extends State<NavScreen> {
   Future<void> _askOnTheWay() async {
     // Voice when it works, keyboard when it does not — and keyboard as a
     // fallback when the mic hears nothing, so the assistant is reachable even
-    // with the microphone permission refused.
+    // with the microphone permission refused. Ask for the permission here, on
+    // the tap, rather than only at launch: an in-context prompt is the one a
+    // driver actually grants.
     String? said;
-    if (_voice.canListen) {
+    final canListen = _voice.canListen || await _voice.requestListen();
+    if (!mounted) return;
+    if (canListen) {
       setState(() => _listening = true);
       try {
         said = await _voice.listenForUtterance();
