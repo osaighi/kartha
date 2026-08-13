@@ -50,13 +50,6 @@ class _NavScreenState extends State<NavScreen> {
   Line? _routeLine;
   final List<Line> _altLines = [];
 
-  /// A vehicle chevron snapped onto the route, drawn while guiding so the
-  /// marker sits on the road rather than at the raw GPS point. The built-in
-  /// MapLibre puck is hidden (its layers set invisible) while this is up, but
-  /// the location feed it provides stays alive — the feed is untouched.
-  Symbol? _chevron;
-  bool _puckHidden = false;
-
   /// The part of the route already driven, greyed over the blue.
   ///
   /// a modern nav app does this and it turns out to matter: an unbroken line from the
@@ -2143,79 +2136,6 @@ class _NavScreenState extends State<NavScreen> {
     );
   }
 
-  /// The layers MapLibre's LocationComponent draws its puck with. Hiding these
-  /// removes the raw-GPS puck while leaving the location engine — and so the
-  /// onUserLocationUpdated feed guidance depends on — running.
-  static const _puckLayers = [
-    'mapbox-location-foreground-layer',
-    'mapbox-location-background-layer',
-    'mapbox-location-bearing-layer',
-    'mapbox-location-shadow-layer',
-    'mapbox-location-accuracy-layer',
-  ];
-
-  Future<void> _setPuckHidden(bool hidden) async {
-    final map = _map;
-    if (map == null) return;
-    for (final id in _puckLayers) {
-      try {
-        await map.setLayerVisibility(id, !hidden);
-      } catch (_) {
-        // The layer may not exist yet (engine still starting) or the plugin
-        // may refuse — best-effort; the chevron still draws either way.
-      }
-    }
-    _puckHidden = hidden;
-  }
-
-  /// Move the snapped vehicle chevron, creating it (and hiding the puck) on the
-  /// first fix. Rotation: in course-up the map is already turned to the
-  /// heading, so the glyph points up; north-up rotates it to the bearing.
-  Future<void> _updateChevron(k.LatLng at, double bearing) async {
-    final map = _map;
-    if (map == null) return;
-    final rotate = _northUp ? bearing : 0.0;
-    final geo = LatLng(at.lat, at.lng);
-    final existing = _chevron;
-    if (existing != null) {
-      try {
-        await map.updateSymbol(
-          existing,
-          SymbolOptions(geometry: geo, textRotate: rotate),
-        );
-        return;
-      } catch (_) {
-        _chevron = null; // symbol lost to a style reload; re-add below
-      }
-    }
-    if (!_puckHidden) await _setPuckHidden(true);
-    try {
-      _chevron = await map.addSymbol(
-        SymbolOptions(
-          geometry: geo,
-          textField: '▲',
-          textSize: 30,
-          textRotate: rotate,
-          textColor: '#2563EB',
-          textHaloColor: '#ffffff',
-          textHaloWidth: 2.2,
-        ),
-      );
-    } catch (_) {}
-  }
-
-  Future<void> _removeChevron() async {
-    final map = _map;
-    final chevron = _chevron;
-    _chevron = null;
-    if (map != null && chevron != null) {
-      try {
-        await map.removeSymbol(chevron);
-      } catch (_) {}
-    }
-    if (_puckHidden) await _setPuckHidden(false);
-  }
-
   /// Grey out what is behind the driver, at most once every ten seconds.
   ///
   /// Rewriting a polyline on every fix would redraw the whole line several
@@ -2657,7 +2577,6 @@ class _NavScreenState extends State<NavScreen> {
     });
     await _followCamera(state);
     await _dimTravelled(state);
-    unawaited(_updateChevron(state.snapped, _bearing));
     _pushToCar(state);
     _pushToNotification(state);
     _checkOverspeed();
@@ -3192,11 +3111,6 @@ class _NavScreenState extends State<NavScreen> {
               // of it. We repaint the road lines once the style is up rather
               // than shipping a whole custom style. No-op by day.
               unawaited(_brightenNightRoads());
-              // A style reload discards annotations and re-adds the puck, so
-              // the chevron is gone and the puck is visible again — forget both
-              // and let the next fix re-create the chevron and re-hide the puck.
-              _chevron = null;
-              _puckHidden = false;
               if (_plan != null) _drawRoute(_plan!);
             },
           ),
@@ -6219,7 +6133,6 @@ class _NavScreenState extends State<NavScreen> {
     _trafficRefresh?.cancel();
     _fixWatchdog?.cancel();
     _fasterOfferTimer?.cancel();
-    unawaited(_removeChevron());
     _positions?.cancel();
     _voice.stop();
     unawaited(Voice.keepScreenAwake(false));
