@@ -16,6 +16,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'attribution.dart';
 import 'car.dart';
 import 'maneuver_arrow.dart';
 import 'search_sheet.dart';
@@ -3502,8 +3503,23 @@ class _NavScreenState extends State<NavScreen> {
       ] else if (_status.isNotEmpty)
         _statusBar(),
       const Spacer(),
+      _attributionLine(),
       _bottomPanel(),
     ],
+  );
+
+  /// Provider attribution, required by the tile/data licences (ODbL for OSM,
+  /// TomTom's terms for its tiles). A small line above the panel, always
+  /// visible, reflecting the base map in use. See [mapAttribution].
+  Widget _attributionLine() => Padding(
+    padding: const EdgeInsets.only(right: 12, bottom: 3, left: 12),
+    child: Align(
+      alignment: Alignment.centerRight,
+      child: Text(
+        mapAttribution(tomtomBasemap: _settings.basemap == 'tomtom'),
+        style: const TextStyle(color: Colors.white54, fontSize: 10),
+      ),
+    ),
   );
 
   /// Landscape — how a phone actually sits on a windscreen mount.
@@ -3531,7 +3547,10 @@ class _NavScreenState extends State<NavScreen> {
                 ],
               ],
             ),
-            _bottomPanel(),
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [_attributionLine(), _bottomPanel()],
+            ),
           ],
         ),
       ),
