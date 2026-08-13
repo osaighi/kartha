@@ -6414,11 +6414,115 @@ class _NavScreenState extends State<NavScreen> {
       ),
       IconButton(
         iconSize: 34,
-        icon: const Icon(Icons.settings, color: Colors.white54),
-        onPressed: _busy ? null : _openSettings,
+        icon: const Icon(Icons.menu, color: Colors.white54),
+        tooltip: 'Menu',
+        onPressed: _busy ? null : _openMenu,
       ),
     ],
   );
+
+  /// The main menu, the drawer the big nav apps put behind the hamburger:
+  /// settings and an about/licences screen. Only real entries — no inbox or
+  /// help shell that would go nowhere.
+  Future<void> _openMenu() async {
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: const Color(0xFF111827),
+      builder: (_) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 18, 20, 6),
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.navigation_rounded,
+                    color: Color(0xFF60A5FA),
+                    size: 30,
+                  ),
+                  const SizedBox(width: 12),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: const [
+                      Text(
+                        'Kartha',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 20,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Text(
+                        'Copilote de navigation open source',
+                        style: TextStyle(color: Colors.white38, fontSize: 13),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const Divider(color: Colors.white12),
+            ListTile(
+              leading: const Icon(Icons.settings, color: Colors.white70),
+              title: const Text(
+                'Réglages',
+                style: TextStyle(color: Colors.white, fontSize: 17),
+              ),
+              onTap: () {
+                Navigator.of(context).pop();
+                _openSettings();
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.info_outline, color: Colors.white70),
+              title: const Text(
+                'À propos & licences',
+                style: TextStyle(color: Colors.white, fontSize: 17),
+              ),
+              onTap: () {
+                Navigator.of(context).pop();
+                _showAbout();
+              },
+            ),
+            const Padding(
+              padding: EdgeInsets.all(16),
+              child: Text(
+                'Kartha 0.1.0',
+                style: TextStyle(color: Colors.white24, fontSize: 12),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// About + licences. showAboutDialog carries a built-in "Voir les licences"
+  /// button that lists every dependency's licence — the licences screen for
+  /// free, on top of the on-map attribution.
+  void _showAbout() {
+    showAboutDialog(
+      context: context,
+      applicationName: 'Kartha',
+      applicationVersion: '0.1.0',
+      applicationIcon: const Icon(
+        Icons.navigation_rounded,
+        color: Color(0xFF60A5FA),
+        size: 40,
+      ),
+      applicationLegalese: '© 2026 Olivier Saighi — Licence Apache-2.0',
+      children: const [
+        SizedBox(height: 12),
+        Text('Copilote de navigation open source, IA-native.'),
+        SizedBox(height: 8),
+        Text(
+          'Cartes © OpenStreetMap contributors · Itinéraire, trafic et '
+          'recherche © TomTom · Météo Open-Meteo.',
+        ),
+      ],
+    );
+  }
 
   /// The prompt panel: one line of text, then buttons big enough to hit at
   /// speed. The voice has already asked the question by the time this appears.
