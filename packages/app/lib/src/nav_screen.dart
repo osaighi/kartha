@@ -3150,7 +3150,8 @@ class _NavScreenState extends State<NavScreen> {
             // margin, so the maneuver card — full width across the top —
             // covered it completely. Push it down (margins are logical pixels)
             // so it clears the card and lands in the free strip beneath it.
-            compassViewPosition: CompassViewPosition.topRight,
+            // Moved to the top-left: the speed badge now owns the top-right.
+            compassViewPosition: CompassViewPosition.topLeft,
             compassViewMargins: const math.Point(12, 165),
             // The source that visibly works: the same feed that moves the puck
             // drives the guidance. On the device where geolocator's stream
@@ -3223,15 +3224,15 @@ class _NavScreenState extends State<NavScreen> {
           // navigated, and the speed is worth something in that state.
           if (_guided != null || _speedKnown)
             Positioned(
-              left: overlayLeft,
-              // Above the ETA panel, which is now two rows tall. The panel sits
-              // inside the safe area, so clear its height plus the nav inset,
-              // with a real gap so the speedometer never touches the card.
-              bottom: wide
-                  ? 16
-                  : _guided != null
-                  ? bottomInset + 178
-                  : 150,
+              right: 16,
+              // Top-right. In guidance, below the manoeuvre card (full-width at
+              // the top); in free drive, just under the status bar. Landscape
+              // puts the card in the left panel, so the top-right map area is
+              // already clear.
+              top: wide
+                  ? 12
+                  : MediaQuery.of(context).padding.top +
+                        (_guided != null ? 156 : 12),
               child: _speedBadge(),
             ),
           // Not while the signal is lost: the position is stale, so the street
