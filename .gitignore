@@ -58,3 +58,6 @@ packages/app/android/.gradle/
 # Built app binaries
 *.apk
 *.aab
+
+# Claude Code harness state (never commit)
+.claude/
