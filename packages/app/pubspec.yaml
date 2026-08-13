@@ -37,6 +37,8 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/chevron.png
 
 dependency_overrides:
   # geolocator_linux drags in package_info_plus, which is irrelevant on Android

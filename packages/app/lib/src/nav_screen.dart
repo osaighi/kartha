@@ -50,6 +50,14 @@ class _NavScreenState extends State<NavScreen> {
   Line? _routeLine;
   final List<Line> _altLines = [];
 
+  /// A vehicle chevron snapped onto the route, drawn from an icon IMAGE (not a
+  /// text glyph, which needs the style's fonts and silently rendered nothing).
+  /// The built-in MapLibre puck is hidden ONLY once this chevron is confirmed
+  /// on the map, so a failed draw can never leave the map with no marker.
+  Symbol? _chevron;
+  bool _chevronReady = false; // the icon image is registered with the style
+  bool _puckHidden = false;
+
   /// The part of the route already driven, greyed over the blue.
   ///
   /// a modern nav app does this and it turns out to matter: an unbroken line from the
@@ -2136,6 +2144,94 @@ class _NavScreenState extends State<NavScreen> {
     );
   }
 
+  /// The layers MapLibre's LocationComponent draws its puck with. Hiding them
+  /// removes the raw-GPS puck while leaving the location engine — and the
+  /// onUserLocationUpdated feed guidance depends on — running.
+  static const _puckLayers = [
+    'mapbox-location-foreground-layer',
+    'mapbox-location-background-layer',
+    'mapbox-location-bearing-layer',
+    'mapbox-location-shadow-layer',
+    'mapbox-location-accuracy-layer',
+  ];
+
+  Future<void> _setPuckHidden(bool hidden) async {
+    final map = _map;
+    if (map == null) return;
+    for (final id in _puckLayers) {
+      try {
+        await map.setLayerVisibility(id, !hidden);
+      } catch (_) {
+        // Layer not present yet or refused — best-effort.
+      }
+    }
+    _puckHidden = hidden;
+  }
+
+  /// Register the chevron icon with the current style. Images are dropped on a
+  /// style reload, so this runs on every style load. Icon images need no glyphs
+  /// (unlike text), which is exactly why this renders where the '▲' did not.
+  Future<void> _registerChevronImage() async {
+    final map = _map;
+    if (map == null) return;
+    try {
+      final bytes = await rootBundle.load('assets/chevron.png');
+      await map.addImage('chevron', bytes.buffer.asUint8List());
+      _chevronReady = true;
+    } catch (_) {
+      _chevronReady = false; // no icon -> we keep the built-in puck
+    }
+  }
+
+  /// Move the snapped vehicle chevron, creating it on the first fix. Crucially,
+  /// the built-in puck is hidden ONLY after the chevron is actually added, so a
+  /// failure leaves the reliable arrow on the map rather than nothing.
+  /// Rotation follows course-up (glyph points up) / north-up (rotate to bearing)
+  /// under the viewport rotation-alignment icons use by default.
+  Future<void> _updateChevron(k.LatLng at, double bearing) async {
+    final map = _map;
+    if (map == null || !_chevronReady) return;
+    final rotate = _northUp ? bearing : 0.0;
+    final geo = LatLng(at.lat, at.lng);
+    final existing = _chevron;
+    if (existing != null) {
+      try {
+        await map.updateSymbol(
+          existing,
+          SymbolOptions(geometry: geo, iconRotate: rotate),
+        );
+        return;
+      } catch (_) {
+        _chevron = null; // lost to a style reload; re-add below
+      }
+    }
+    try {
+      _chevron = await map.addSymbol(
+        SymbolOptions(
+          geometry: geo,
+          iconImage: 'chevron',
+          iconSize: 0.4,
+          iconRotate: rotate,
+        ),
+      );
+      if (!_puckHidden) await _setPuckHidden(true);
+    } catch (_) {
+      // Symbol failed — leave the built-in puck visible.
+    }
+  }
+
+  Future<void> _removeChevron() async {
+    final map = _map;
+    final chevron = _chevron;
+    _chevron = null;
+    if (map != null && chevron != null) {
+      try {
+        await map.removeSymbol(chevron);
+      } catch (_) {}
+    }
+    if (_puckHidden) await _setPuckHidden(false);
+  }
+
   /// Grey out what is behind the driver, at most once every ten seconds.
   ///
   /// Rewriting a polyline on every fix would redraw the whole line several
@@ -2577,6 +2673,7 @@ class _NavScreenState extends State<NavScreen> {
     });
     await _followCamera(state);
     await _dimTravelled(state);
+    unawaited(_updateChevron(state.snapped, _bearing));
     _pushToCar(state);
     _pushToNotification(state);
     _checkOverspeed();
@@ -3111,6 +3208,13 @@ class _NavScreenState extends State<NavScreen> {
               // of it. We repaint the road lines once the style is up rather
               // than shipping a whole custom style. No-op by day.
               unawaited(_brightenNightRoads());
+              // A style reload drops images/symbols and re-adds the puck: forget
+              // the chevron, re-register its icon, and let the next fix re-draw
+              // it (and only then re-hide the puck).
+              _chevron = null;
+              _puckHidden = false;
+              _chevronReady = false;
+              unawaited(_registerChevronImage());
               if (_plan != null) _drawRoute(_plan!);
             },
           ),
@@ -6133,6 +6237,7 @@ class _NavScreenState extends State<NavScreen> {
     _trafficRefresh?.cancel();
     _fixWatchdog?.cancel();
     _fasterOfferTimer?.cancel();
+    unawaited(_removeChevron());
     _positions?.cancel();
     _voice.stop();
     unawaited(Voice.keepScreenAwake(false));
